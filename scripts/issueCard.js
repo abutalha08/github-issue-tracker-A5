@@ -1,9 +1,21 @@
 // const buttonContainer = document.getElementById('btnContainer');
 
 const loadAllIssues = () => {
+  manageSpinner(true);
   fetch("https://phi-lab-server.vercel.app/api/v1/lab/issues")
     .then((response) => response.json())
     .then((json) => displayAllIssues(json.data));
+}
+
+//Loading Spinner
+const manageSpinner = (status)=>{
+  if(status == true){
+    document.getElementById('spinner').classList.remove("hidden");
+  document.getElementById('issueCard').classList.add("hidden");
+  }else{
+    document.getElementById('issueCard').classList.remove("hidden");
+  document.getElementById('spinner').classList.add("hidden");
+  }
 }
 
 
@@ -23,6 +35,8 @@ const loadAllIssues = () => {
 //     "updatedAt": "2024-01-15T10:30:00Z"
 // }
 
+
+//Load Issue details
 const loadIssueDetail = async (id) => {
   const url = `https://phi-lab-server.vercel.app/api/v1/lab/issue/${id}`;
   // console.log(url);
@@ -30,7 +44,7 @@ const loadIssueDetail = async (id) => {
   const details = await response.json();
   displayIssueDetails(details.data)
 }
-
+// Display issue details in modals
 const displayIssueDetails = (issue) => {
   console.log(issue);
 
@@ -103,10 +117,8 @@ const displayIssueDetails = (issue) => {
   `;
 
   document.getElementById('customModal').showModal();
-
-
 }
-
+//All issue display
 const displayAllIssues = (issues) => {
 
   // console.log(issues);
@@ -223,17 +235,26 @@ const displayAllIssues = (issues) => {
       loadIssueDetail(issue.id);
     });
     issueCardContainer.append(issueCard);
-
   });
+  manageSpinner(false);
 
+};
 
+//Search Button
+document.getElementById('btnSearch').addEventListener('click',function(){
+  const input = document.getElementById('inputSearch');
+  const searchValue = input.value.trim().toLowerCase() ;
+  console.log(searchValue);
 
-
-}
-
-
-
-// loadButtons();
+  fetch("https://phi-lab-server.vercel.app/api/v1/lab/issues")
+  .then((res)=>res.json())
+  .then((data)=>{
+    const allIssues = data.data;
+    // console.log(allIssues);
+    const filterIssues = allIssues.filter(issue=>issue.title.toLowerCase().includes(searchValue));
+    displayAllIssues(filterIssues);
+  });
+})
 
 
 
