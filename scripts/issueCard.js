@@ -32,13 +32,17 @@ const displayAllIssues =(issues)=>{
     issues.forEach(issue => {
         console.log(issue);
 
+
+        //For dynamic border colors and open ,closed status
         let borderColor;
-
+        
         if(issue.priority.toLowerCase() == "medium" || issue.priority.toLowerCase() == "high") {
-
+            
             borderColor = "border-t-4 border-green-500";
+            image = `/assets/Open-Status.png`;
         }else{
-        borderColor = "border-t-4 border-purple-500";
+            borderColor = "border-t-4 border-purple-500";
+            image = "/assets/Closed- Status .png"
         }
 
         //For dynamic labels
@@ -73,8 +77,8 @@ const displayAllIssues =(issues)=>{
     <!-- Top Section -->
     <div class="flex justify-between items-start mb-3">
 
-      <div class="w-8 h-8 flex items-center justify-center bg-green-100 rounded-full">
-        <i class="fa-solid fa-rotate text-green-500 text-sm"></i>
+      <div class="">
+        <img src="${image}">
       </div>
 
        <span class="${
