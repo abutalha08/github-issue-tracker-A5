@@ -70,11 +70,15 @@
 
     <!-- Toggling Button Section  -->
     <section class="w-8/12 mx-auto border-0 shadow-sm rounded-lg mt-14 p-3">
-      <button onclick="loadAllIssues()" class="btn btn-active btn-primary">
+      <button
+        id="btnAll"
+        onclick="loadAllIssues()"
+        class="btn btn-active btn-primary"
+      >
         All
       </button>
-      <button class="btn btn-outline">Open</button>
-      <button class="btn btn-outline">Closed</button>
+      <button id="btnOpen" class="btn btn-outline">Open</button>
+      <button id="btnClosed" class="btn btn-outline">Closed</button>
     </section>
 
     <!-- 50 Issue Section  -->
@@ -136,7 +140,7 @@
     <!-- Modal -->
     <dialog id="customModal" class="modal modal-bottom sm:modal-middle">
       <div
-        class="modal-box bg-white rounded-xl shadow-lg w-full max-w-lg p-6 relative"
+        class="modal-box bg-white rounded-xl shadow-lg w-full sm:max-w-lg p-6 relative"
       >
         <!-- Issue Details Dynamically added here -->
         <div id="issueDetailsContainer"></div>

@@ -1,6 +1,9 @@
 // const buttonContainer = document.getElementById('btnContainer');
 
 const loadAllIssues = () => {
+  //Using for active all btn
+  setActiveButton(btnAll);
+
   manageSpinner(true);
   fetch("https://phi-lab-server.vercel.app/api/v1/lab/issues")
     .then((response) => response.json())
@@ -139,16 +142,14 @@ const displayAllIssues = (issues) => {
 
     //For dynamic border colors and open ,closed status
     let borderColor;
+    let image;
 
-    if (
-      issue.priority.toLowerCase() == "medium" ||
-      issue.priority.toLowerCase() == "high"
-    ) {
+    if (issue.status.toLowerCase() == "open") {
       borderColor = "border-t-4 border-green-500";
-      image = `/assets/Open-Status.png`;
+      image = `./assets/Open-Status.png`;
     } else {
       borderColor = "border-t-4 border-purple-500";
-      image = "/assets/Closed- Status .png";
+      image = "./assets/Closed-Status.png";
     }
 
     //For dynamic labels
@@ -249,3 +250,47 @@ document.getElementById("btnSearch").addEventListener("click", function () {
       displayAllIssues(filterIssues);
     });
 });
+
+const btnAll = document.getElementById("btnAll");
+const btnOpen = document.getElementById("btnOpen");
+const btnClosed = document.getElementById("btnClosed");
+
+const setActiveButton = (activeBtn) => {
+  [btnAll, btnOpen, btnClosed].forEach((btn) => {
+    btn.classList.remove("btn-active", "btn-primary");
+    btn.classList.add("btn-outline");
+  });
+
+  activeBtn.classList.remove("btn-outline");
+  activeBtn.classList.add("btn-active", "btn-primary");
+};
+
+//For open btn
+btnOpen.addEventListener("click", () => {
+  setActiveButton(btnOpen);
+
+  fetch("https://phi-lab-server.vercel.app/api/v1/lab/issues")
+    .then((res) => res.json())
+    .then((data) => {
+      const openIssues = data.data.filter((issue) => issue.status === "open");
+
+      displayAllIssues(openIssues);
+    });
+});
+
+//For closed btn
+btnClosed.addEventListener("click", () => {
+  setActiveButton(btnClosed);
+
+  fetch("https://phi-lab-server.vercel.app/api/v1/lab/issues")
+    .then((res) => res.json())
+    .then((data) => {
+      const closedIssues = data.data.filter(
+        (issue) => issue.status === "closed",
+      );
+
+      displayAllIssues(closedIssues);
+    });
+});
+
+loadAllIssues();
