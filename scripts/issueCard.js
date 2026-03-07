@@ -5,19 +5,18 @@ const loadAllIssues = () => {
   fetch("https://phi-lab-server.vercel.app/api/v1/lab/issues")
     .then((response) => response.json())
     .then((json) => displayAllIssues(json.data));
-}
+};
 
 //Loading Spinner
-const manageSpinner = (status)=>{
-  if(status == true){
-    document.getElementById('spinner').classList.remove("hidden");
-  document.getElementById('issueCard').classList.add("hidden");
-  }else{
-    document.getElementById('issueCard').classList.remove("hidden");
-  document.getElementById('spinner').classList.add("hidden");
+const manageSpinner = (status) => {
+  if (status == true) {
+    document.getElementById("spinner").classList.remove("hidden");
+    document.getElementById("issueCard").classList.add("hidden");
+  } else {
+    document.getElementById("issueCard").classList.remove("hidden");
+    document.getElementById("spinner").classList.add("hidden");
   }
-}
-
+};
 
 // {
 //     "id": 1,
@@ -35,46 +34,41 @@ const manageSpinner = (status)=>{
 //     "updatedAt": "2024-01-15T10:30:00Z"
 // }
 
-
 //Load Issue details
 const loadIssueDetail = async (id) => {
   const url = `https://phi-lab-server.vercel.app/api/v1/lab/issue/${id}`;
   // console.log(url);
   const response = await fetch(url);
   const details = await response.json();
-  displayIssueDetails(details.data)
-}
+  displayIssueDetails(details.data);
+};
 // Display issue details in modals
 const displayIssueDetails = (issue) => {
   console.log(issue);
 
-  const detailsIssueLabels = issue.labels.map(label => {
+  const detailsIssueLabels = issue.labels
+    .map((label) => {
+      let color;
 
-    let color;
+      if (label.toLowerCase() === "bug") {
+        color = "text-red-500 font-bold bg-red-200 border-red-300";
+      } else if (label.toLowerCase() === "help wanted") {
+        color = "text-yellow-600 font-bold bg-yellow-100 border-yellow-400";
+      } else if (label.toLowerCase() === "enhancement") {
+        color = "text-green-600 font-bold border-green-400 bg-green-200";
+      } else {
+        color = "text-gray-500 font-bold border-gray-300 bg-blue-200";
+      }
 
-    if (label.toLowerCase() === "bug") {
-      color = "text-red-500 font-bold bg-red-200 border-red-300";
-    }
-    else if (label.toLowerCase() === "help wanted") {
-      color = "text-yellow-600 font-bold bg-yellow-100 border-yellow-400";
-    }
-    else if (label.toLowerCase() === "enhancement") {
-      color = "text-green-600 font-bold border-green-400 bg-green-200";
-    }
-    else {
-      color = "text-gray-500 font-bold border-gray-300 bg-blue-200";
-    }
-
-    return `
+      return `
       <span class="text-xs px-3 py-1 rounded-full border ${color}">
         ${label}
       </span>
       `;
+    })
+    .join("");
 
-  }).join("");
-
-
-  const detailsBox = document.getElementById('issueDetailsContainer');
+  const detailsBox = document.getElementById("issueDetailsContainer");
 
   detailsBox.innerHTML = `
    <!-- Title & Status -->
@@ -116,11 +110,10 @@ const displayIssueDetails = (issue) => {
   
   `;
 
-  document.getElementById('customModal').showModal();
-}
+  document.getElementById("customModal").showModal();
+};
 //All issue display
 const displayAllIssues = (issues) => {
-
   // console.log(issues);
 
   const issueCardContainer = document.getElementById("issueCard");
@@ -141,48 +134,45 @@ const displayAllIssues = (issues) => {
   //     "updatedAt": "2024-01-22T14:00:00Z"
   // }
 
-
-  issues.forEach(issue => {
+  issues.forEach((issue) => {
     // console.log(issue);
-
 
     //For dynamic border colors and open ,closed status
     let borderColor;
 
-    if (issue.priority.toLowerCase() == "medium" || issue.priority.toLowerCase() == "high") {
-
+    if (
+      issue.priority.toLowerCase() == "medium" ||
+      issue.priority.toLowerCase() == "high"
+    ) {
       borderColor = "border-t-4 border-green-500";
       image = `/assets/Open-Status.png`;
     } else {
       borderColor = "border-t-4 border-purple-500";
-      image = "/assets/Closed- Status .png"
+      image = "/assets/Closed- Status .png";
     }
 
     //For dynamic labels
-    const labelsHtml = issue.labels.map(label => {
+    const labelsHtml = issue.labels
+      .map((label) => {
+        let color;
 
-      let color;
+        if (label.toLowerCase() === "bug") {
+          color = "text-red-500 font-bold bg-red-200 border-red-300";
+        } else if (label.toLowerCase() === "help wanted") {
+          color = "text-yellow-600 font-bold bg-yellow-100 border-yellow-400";
+        } else if (label.toLowerCase() === "enhancement") {
+          color = "text-green-600 font-bold border-green-400 bg-green-200";
+        } else {
+          color = "text-gray-500 font-bold border-gray-300 bg-blue-200";
+        }
 
-      if (label.toLowerCase() === "bug") {
-        color = "text-red-500 font-bold bg-red-200 border-red-300";
-      }
-      else if (label.toLowerCase() === "help wanted") {
-        color = "text-yellow-600 font-bold bg-yellow-100 border-yellow-400";
-      }
-      else if (label.toLowerCase() === "enhancement") {
-        color = "text-green-600 font-bold border-green-400 bg-green-200";
-      }
-      else {
-        color = "text-gray-500 font-bold border-gray-300 bg-blue-200";
-      }
-
-      return `
+        return `
       <span class="text-xs px-3 py-1 rounded-full border ${color}">
         ${label}
       </span>
       `;
-
-    }).join("");
+      })
+      .join("");
 
     const issueCard = document.createElement("div");
     issueCard.innerHTML = `<div class="bg-white rounded-xl ${borderColor} shadow border-t-4 border-green-500 p-5 flex flex-col h-full">
@@ -194,10 +184,13 @@ const displayAllIssues = (issues) => {
         <img src="${image}">
       </div>
 
-       <span class="${issue.priority === "high" ? "bg-red-100 text-red-500" :
-        issue.priority === "medium" ? "bg-yellow-100 text-red-500" :
-          "bg-gray-100 text-gray-500"
-      } text-xs font-semibold px-3 py-1 rounded-full">
+       <span class="${
+         issue.priority === "high"
+           ? "bg-red-100 text-red-500"
+           : issue.priority === "medium"
+             ? "bg-yellow-100 text-red-500"
+             : "bg-gray-100 text-gray-500"
+       } text-xs font-semibold px-3 py-1 rounded-full">
                     ${issue.priority}
                 </span>
 
@@ -237,25 +230,22 @@ const displayAllIssues = (issues) => {
     issueCardContainer.append(issueCard);
   });
   manageSpinner(false);
-
 };
 
 //Search Button
-document.getElementById('btnSearch').addEventListener('click',function(){
-  const input = document.getElementById('inputSearch');
-  const searchValue = input.value.trim().toLowerCase() ;
+document.getElementById("btnSearch").addEventListener("click", function () {
+  const input = document.getElementById("inputSearch");
+  const searchValue = input.value.trim().toLowerCase();
   console.log(searchValue);
 
   fetch("https://phi-lab-server.vercel.app/api/v1/lab/issues")
-  .then((res)=>res.json())
-  .then((data)=>{
-    const allIssues = data.data;
-    // console.log(allIssues);
-    const filterIssues = allIssues.filter(issue=>issue.title.toLowerCase().includes(searchValue));
-    displayAllIssues(filterIssues);
-  });
-})
-
-
-
-
+    .then((res) => res.json())
+    .then((data) => {
+      const allIssues = data.data;
+      // console.log(allIssues);
+      const filterIssues = allIssues.filter((issue) =>
+        issue.title.toLowerCase().includes(searchValue),
+      );
+      displayAllIssues(filterIssues);
+    });
+});
