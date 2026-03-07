@@ -32,8 +32,43 @@ const displayAllIssues =(issues)=>{
     issues.forEach(issue => {
         console.log(issue);
 
+        let borderColor;
+
+        if(issue.priority.toLowerCase() == "medium" || issue.priority.toLowerCase() == "high") {
+
+            borderColor = "border-t-4 border-green-500";
+        }else{
+        borderColor = "border-t-4 border-purple-500";
+        }
+
+        //For dynamic labels
+        const labelsHtml = issue.labels.map(label => {
+
+      let color;
+
+      if (label.toLowerCase() === "bug") {
+        color = "text-red-500 font-bold bg-red-200 border-red-300";
+      }
+      else if (label.toLowerCase() === "help wanted") {
+        color = "text-yellow-600 font-bold bg-yellow-100 border-yellow-400";
+      }
+      else if (label.toLowerCase() === "enhancement") {
+        color = "text-green-600 font-bold border-green-400 bg-green-200";
+      }
+      else {
+        color = "text-gray-500 font-bold border-gray-300 bg-blue-200";
+      }
+
+      return `
+      <span class="text-xs px-3 py-1 rounded-full border ${color}">
+        ${label}
+      </span>
+      `;
+
+    }).join("");
+
         const issueCard = document.createElement("div");
-        issueCard.innerHTML = `<div class="bg-white rounded-xl shadow border-t-4 border-green-500 p-5 flex flex-col h-full">
+        issueCard.innerHTML = `<div class="bg-white rounded-xl ${borderColor} shadow border-t-4 border-green-500 p-5 flex flex-col h-full">
 
     <!-- Top Section -->
     <div class="flex justify-between items-start mb-3">
@@ -63,16 +98,8 @@ const displayAllIssues =(issues)=>{
     </p>
 
     <!-- Tags -->
-    <div class="flex gap-2 mb-4">
-
-      <span class="text-red-500 border border-red-300 text-xs px-3 py-1 rounded-full">
-        BUG
-      </span>
-
-      <span class="text-yellow-600 border border-yellow-400 text-xs px-3 py-1 rounded-full">
-        HELP WANTED
-      </span>
-
+    <div class="flex gap-2 mb-4 flex-wrap">
+           ${labelsHtml}
     </div>
 
     <hr>
