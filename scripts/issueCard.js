@@ -120,7 +120,10 @@ const displayAllIssues = (issues) => {
   // console.log(issues);
 
   const issueCardContainer = document.getElementById("issueCard");
+  const issueCountElement = document.getElementById("issueCount");
   issueCardContainer.innerHTML = "";
+
+  issueCountElement.textContent = issues.length;
 
   //     {
   //     "id": 40,
