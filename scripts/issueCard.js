@@ -12,11 +12,28 @@ const displayAllIssues =(issues)=>{
 
     const issueCardContainer = document.getElementById("issueCard");
     issueCardContainer.innerHTML ="";
+
+//     {
+//     "id": 40,
+//     "title": "Implement activity logging",
+//     "description": "Add comprehensive activity logs for audit trail and debugging purposes.",
+//     "status": "open",
+//     "labels": [
+//         "enhancement"
+//     ],
+//     "priority": "medium",
+//     "author": "logger_leo",
+//     "assignee": "alex_perf",
+//     "createdAt": "2024-01-22T14:00:00Z",
+//     "updatedAt": "2024-01-22T14:00:00Z"
+// }
+
+
     issues.forEach(issue => {
         console.log(issue);
 
         const issueCard = document.createElement("div");
-        issueCard.innerHTML = `<div class="bg-white rounded-xl shadow border-t-4 border-green-500 p-5">
+        issueCard.innerHTML = `<div class="bg-white rounded-xl shadow border-t-4 border-green-500 p-5 flex flex-col h-full">
 
     <!-- Top Section -->
     <div class="flex justify-between items-start mb-3">
@@ -25,20 +42,24 @@ const displayAllIssues =(issues)=>{
         <i class="fa-solid fa-rotate text-green-500 text-sm"></i>
       </div>
 
-      <span class="bg-red-100 text-red-500 text-xs font-semibold px-3 py-1 rounded-full">
-        HIGH
-      </span>
+       <span class="${
+                    issue.priority === "high" ? "bg-red-100 text-red-500" :
+                    issue.priority === "medium" ? "bg-yellow-100 text-red-500" :
+                    "bg-gray-100 text-gray-500"
+                } text-xs font-semibold px-3 py-1 rounded-full">
+                    ${issue.priority}
+                </span>
 
     </div>
 
     <!-- Title -->
     <h2 class="text-lg font-semibold text-gray-800 mb-2">
-      Fix Navigation Menu On Mobile Devices
+      ${issue.title}
     </h2>
 
     <!-- Description -->
-    <p class="text-gray-500 text-sm mb-4">
-      The navigation menu doesn't collapse properly on mobile devices...
+    <p class="text-gray-500 text-sm mb-4 grow">
+      ${issue.description}
     </p>
 
     <!-- Tags -->
@@ -59,9 +80,9 @@ const displayAllIssues =(issues)=>{
     <!-- Footer -->
     <div class=" text-sm text-gray-500 mt-3">
 
-      <p>#1 by john_doe</p>
+      <p>#1 by ${issue.author}</p>
 
-      <p>1/15/2024</p>
+      <p>${new Date(issue.createdAt).toLocaleDateString()}</p>
 
     </div>
 
